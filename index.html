@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 النظام الإداري الكامل - قابل للتخصيص</title>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        /* =========== إعدادات عامة =========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            min-height: 100vh;
+            direction: rtl;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* =========== الهيدر =========== */
+        .header {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+        
+        /* =========== الكروت =========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #475569;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--primary-color);
+        }
+        
+        /* =========== الأزرار =========== */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(var(--primary-rgb), 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+        
+        /* =========== المدخلات =========== */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+        
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #475569;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+        }
+        
+        /* =========== شاشة الدخول =========== */
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: rgba(30, 41, 59, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        /* =========== التنبيهات =========== */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .alert-success {
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid #22c55e;
+            color: #22c55e;
+        }
+        
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            color: #ef4444;
+        }
+        
+        .alert-info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid #3b82f6;
+            color: #3b82f6;
+        }
+        
+        /* =========== الجداول =========== */
+        .table-container {
+            overflow-x: auto;
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #475569;
+        }
+        
+        th {
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: rgba(var(--primary-rgb), 0.1);
+        }
+        
+        /* =========== المودال =========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: rgba(30, 41, 59, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        /* =========== التنقل =========== */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 10px;
+            border-radius: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 12px 25px;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .tab:hover:not(.active) {
+            background: rgba(var(--primary-rgb), 0.1);
+        }
+        
+        /* =========== الرسوم البيانية =========== */
+        .chart-container {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid #475569;
+        }
+        
+        /* =========== السويشر =========== */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #475569;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* =========== الثيمات =========== */
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .theme-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .theme-option.active {
+            border-color: white;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        /* =========== تنسيقات إضافية =========== */
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-success {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+        
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* =========== الألوان المتغيرة =========== */
+        :root {
+            --primary-color: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --primary-rgb: 59, 130, 246;
+            --secondary-color: #6b7280;
+            --background-color: #0f172a;
+            --card-background: #1e293b;
+            --text-color: #ffffff;
+            --text-secondary: #94a3b8;
+        }
+        
+        /* =========== الثيمات المحددة =========== */
+        .theme-blue {
+            --primary-color: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --primary-rgb: 59, 130, 246;
+        }
+        
+        .theme-green {
+            --primary-color: #10b981;
+            --primary-dark: #059669;
+            --primary-rgb: 16, 185, 129;
+        }
+        
+        .theme-purple {
+            --primary-color: #8b5cf6;
+            --primary-dark: #7c3aed;
+            --primary-rgb: 139, 92, 246;
+        }
+        
+        .theme-red {
+            --primary-color: #ef4444;
+            --primary-dark: #dc2626;
+            --primary-rgb: 239, 68, 68;
+        }
+        
+        .theme-orange {
+            --primary-color: #f59e0b;
+            --primary-dark: #d97706;
+            --primary-rgb: 245, 158, 11;
+        }
+        
+        /* =========== وضع النهار =========== */
+        .theme-light {
+            --background-color: #f8fafc;
+            --card-background: #ffffff;
+            --text-color: #1e293b;
+            --text-secondary: #64748b;
+        }
+        
+        .theme-light body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .theme-light .card {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-color);
+        }
+        
+        .theme-light .input-group input,
+        .theme-light .input-group select,
+        .theme-light .input-group textarea {
+            background: rgba(241, 245, 249, 0.9);
+            color: var(--text-color);
+            border-color: #cbd5e1;
+        }
+        
+        /* =========== الموبايل =========== */
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .login-container {
+                margin: 50px auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="theme-blue">
+    <!-- شاشة الدخول -->
+    <div id="loginScreen" class="login-container">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div style="font-size: 48px; margin-bottom: 10px;">🔐</div>
+            <h2 style="color: var(--primary-color); margin-bottom: 10px;" id="loginTitle">تسجيل الدخول</h2>
+            <p style="color: var(--text-secondary);" id="loginSubtitle">أدخل بيانات الدخول للوصول للنظام</p>
+        </div>
+        
+        <div id="loginForm">
+            <div class="input-group">
+                <label id="emailLabel">البريد الإلكتروني</label>
+                <input type="email" id="loginEmail" placeholder="admin@admin.com" value="admin@admin.com">
+            </div>
+            
+            <div class="input-group">
+                <label id="passwordLabel">كلمة المرور</label>
+                <input type="password" id="loginPassword" placeholder="********" value="Admin123!">
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <label style="display: flex; align-items: center; gap: 10px; color: var(--text-secondary);">
+                    <input type="checkbox" id="rememberMe">
+                    <span id="rememberLabel">تذكرني</span>
+                </label>
+            </div>
+            
+            <button class="btn" onclick="login()" style="width: 100%; padding: 15px; font-size: 18px; margin-bottom: 10px;">
+                <span id="loginButtonText">🚀 تسجيل الدخول</span>
+            </button>
+            
+            <button class="btn btn-success" onclick="signUp()" style="width: 100%; padding: 15px; font-size: 18px;">
+                <span id="signupButtonText">📝 إنشاء حساب جديد</span>
+            </button>
+        </div>
+        
+        <div id="resetPasswordForm" style="display: none;">
+            <div class="input-group">
+                <label id="resetEmailLabel">البريد الإلكتروني</label>
+                <input type="email" id="resetEmail" placeholder="email@example.com">
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn" onclick="sendResetPassword()" id="resetButton">إرسال رابط التعيين</button>
+                <button class="btn btn-danger" onclick="showLoginForm()" id="cancelButton">إلغاء</button>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #334155; text-align: center; color: var(--text-secondary); font-size: 12px;">
+            <p id="demoCredentials">بيانات تجريبية:</p>
+            <p>admin@admin.com / Admin123!</p>
+            <p style="margin-top: 10px;" id="demoTip">أو إنشاء حساب جديد</p>
+        </div>
+    </div>
+
+    <!-- النظام الرئيسي -->
+    <div id="mainSystem" class="container" style="display: none;">
+        <!-- الهيدر -->
+        <div class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                <div>
+                    <h1 style="color: var(--primary-color); margin-bottom: 5px;" id="systemTitle">🔥 النظام الإداري الكامل</h1>
+                    <p style="color: var(--text-secondary);" id="systemSubtitle">
+                        <span id="welcomeText">مرحباً</span> 
+                        <span id="userName">مدير النظام</span>
+                    </p>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <div style="display: flex; gap: 5px;">
+                        <button class="btn" onclick="toggleTheme()" id="themeToggleButton">
+                            <span id="themeIcon">🌙</span>
+                        </button>
+                        <button class="btn" onclick="showLanguageModal()" id="languageButton">
+                            <span id="languageIcon">🌐</span>
+                        </button>
+                    </div>
+                    <div id="userStatus" style="background: rgba(34, 197, 94, 0.1); padding: 8px 15px; border-radius: 8px; border: 1px solid #22c55e;">
+                        <span id="currentUserRole">مدير النظام</span>
+                    </div>
+                    <button class="btn btn-danger" onclick="logout()" id="logoutBtn">🚪 تسجيل خروج</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- التنقل -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('dashboard')" id="tabDashboard">
+                <span id="dashboardIcon">🏠</span> <span id="dashboardText">لوحة التحكم</span>
+            </button>
+            <button class="tab" onclick="showTab('users')" id="tabUsers">
+                <span id="usersIcon">👥</span> <span id="usersText">المستخدمين</span>
+            </button>
+            <button class="tab" onclick="showTab('logs')" id="tabLogs">
+                <span id="logsIcon">📝</span> <span id="logsText">السجلات</span>
+            </button>
+            <button class="tab" onclick="showTab('settings')" id="tabSettings">
+                <span id="settingsIcon">⚙️</span> <span id="settingsText">الإعدادات</span>
+            </button>
+            <button class="tab" onclick="showTab('themes')" id="tabThemes">
+                <span id="themesIcon">🎨</span> <span id="themesText">المظهر</span>
+            </button>
+            <button class="tab" onclick="showTab('backup')" id="tabBackup">
+                <span id="backupIcon">💾</span> <span id="backupText">النسخ الاحتياطي</span>
+            </button>
+        </div>
+
+        <!-- محتوى التبويبات -->
+        <div id="tabContent">
+            <!-- لوحة التحكم -->
+            <div id="dashboard" class="tab-content active">
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="statsTitle">📊 إحصائيات النظام</h3>
+                        <div id="statsContainer">
+                            <div class="loading">
+                                <div class="loading-spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="activityTitle">📈 نشاط النظام</h3>
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="alertsTitle">🔔 التنبيهات</h3>
+                        <div id="alertsContainer"></div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;" id="performanceTitle">📊 أداء النظام</h3>
+                    <canvas id="performanceChart" height="100"></canvas>
+                </div>
+            </div>
+
+            <!-- إدارة المستخدمين -->
+            <div id="users" class="tab-content">
+                <div class="card">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;" id="usersManagementTitle">👥 إدارة المستخدمين</h3>
+                    
+                    <div class="input-group">
+                        <label id="searchUserLabel">البحث عن مستخدم</label>
+                        <input type="text" id="searchUser" placeholder="اكتب اسم المستخدم أو الإيميل..." onkeyup="searchUsers()">
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <button class="btn" onclick="showAddUserModal()" id="addUserButton">➕ إضافة مستخدم</button>
+                        <button class="btn btn-success" onclick="exportUsers()" id="exportUsersButton">📥 تصدير البيانات</button>
+                        <button class="btn btn-warning" onclick="refreshUsers()" id="refreshUsersButton">🔄 تحديث القائمة</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th id="colNumber">#</th>
+                                    <th id="colName">الإسم</th>
+                                    <th id="colEmail">الإيميل</th>
+                                    <th id="colRole">الدور</th>
+                                    <th id="colStatus">الحالة</th>
+                                    <th id="colLastLogin">آخر دخول</th>
+                                    <th id="colActions">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- البيانات تظهر هنا -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سجلات النظام -->
+            <div id="logs" class="tab-content">
+                <div class="card">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;" id="logsTitle">📝 سجلات النظام</h3>
+                    
+                    <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                        <select id="logFilter" class="input-group" style="width: auto;" onchange="filterLogs()">
+                            <option value="all" id="filterAll">كل السجلات</option>
+                            <option value="login" id="filterLogin">تسجيلات الدخول</option>
+                            <option value="security" id="filterSecurity">أحداث أمنية</option>
+                            <option value="error" id="filterError">الأخطاء</option>
+                        </select>
+                        <button class="btn btn-danger" onclick="clearLogs()" id="clearLogsButton">🗑️ مسح السجلات</button>
+                        <button class="btn btn-success" onclick="exportLogs()" id="exportLogsButton">📥 تصدير السجلات</button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table id="logsTable">
+                            <thead>
+                                <tr>
+                                    <th id="logDate">التاريخ</th>
+                                    <th id="logUser">المستخدم</th>
+                                    <th id="logAction">الإجراء</th>
+                                    <th id="logDetails">التفاصيل</th>
+                                    <th id="logIP">IP</th>
+                                    <th id="logActions">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsTableBody">
+                                <!-- السجلات تظهر هنا -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الإعدادات العامة -->
+            <div id="settings" class="tab-content">
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="systemSettingsTitle">⚙️ إعدادات النظام</h3>
+                        
+                        <div class="input-group">
+                            <label id="systemNameLabel">اسم النظام</label>
+                            <input type="text" id="systemName" value="النظام الإداري">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label id="timezoneLabel">المنطقة الزمنية</label>
+                            <select id="timezone">
+                                <option value="UTC+2" selected>القاهرة (UTC+2)</option>
+                                <option value="UTC+3">الرياض (UTC+3)</option>
+                                <option value="UTC+0">لندن (UTC+0)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label id="dateFormatLabel">تنسيق التاريخ</label>
+                            <select id="dateFormat">
+                                <option value="dd/mm/yyyy" selected>يوم/شهر/سنة</option>
+                                <option value="mm/dd/yyyy">شهر/يوم/سنة</option>
+                                <option value="yyyy-mm-dd">سنة-شهر-يوم</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label id="itemsPerPageLabel">عدد العناصر في الصفحة</label>
+                            <input type="number" id="itemsPerPage" value="10" min="5" max="100">
+                        </div>
+                        
+                        <button class="btn btn-success" onclick="saveSystemSettings()" id="saveSettingsButton">💾 حفظ الإعدادات</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="securitySettingsTitle">🔐 إعدادات الأمان</h3>
+                        
+                        <div class="input-group">
+                            <label style="display: flex; align-items: center; justify-content: space-between;">
+                                <span id="autoLogoutLabel">تسجيل خروج تلقائي</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="autoLogout" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </label>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label style="display: flex; align-items: center; justify-content: space-between;">
+                                <span id="sessionTimeoutLabel">مهلة الجلسة (دقائق)</span>
+                                <input type="number" id="sessionTimeout" value="30" min="5" max="240" style="width: 80px;">
+                            </label>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label style="display: flex; align-items: center; justify-content: space-between;">
+                                <span id="loginAttemptsLabel">محاولات الدخول المسموحة</span>
+                                <input type="number" id="loginAttempts" value="5" min="3" max="10" style="width: 80px;">
+                            </label>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label style="display: flex; align-items: center; justify-content: space-between;">
+                                <span id="passwordExpiryLabel">انتهاء صلاحية كلمة المرور (أيام)</span>
+                                <input type="number" id="passwordExpiry" value="90" min="30" max="365" style="width: 80px;">
+                            </label>
+                        </div>
+                        
+                        <button class="btn btn-success" onclick="saveSecuritySettings()" id="saveSecurityButton">💾 حفظ إعدادات الأمان</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="passwordChangeTitle">🔑 تغيير كلمة المرور</h3>
+                        
+                        <div class="input-group">
+                            <label id="currentPasswordLabel">كلمة المرور الحالية</label>
+                            <input type="password" id="currentPassword">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label id="newPasswordLabel">كلمة المرور الجديدة</label>
+                            <input type="password" id="newPassword">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label id="confirmPasswordLabel">تأكيد كلمة المرور</label>
+                            <input type="password" id="confirmPassword">
+                        </div>
+                        
+                        <button class="btn" onclick="changePassword()" id="changePasswordButton">🔑 تغيير كلمة المرور</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المظهر والثيمات -->
+            <div id="themes" class="tab-content">
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="themeTitle">🎨 تخصيص المظهر</h3>
+                        
+                        <div class="input-group">
+                            <label id="themeSelectLabel">اختر اللون الرئيسي</label>
+                            <div class="theme-selector">
+                                <div class="theme-option theme-blue active" style="background: #3b82f6;" onclick="changeTheme('blue')"></div>
+                                <div class="theme-option theme-green" style="background: #10b981;" onclick="changeTheme('green')"></div>
+                                <div class="theme-option theme-purple" style="background: #8b5cf6;" onclick="changeTheme('purple')"></div>
+                                <div class="theme-option theme-red" style="background: #ef4444;" onclick="changeTheme('red')"></div>
+                                <div class="theme-option theme-orange" style="background: #f59e0b;" onclick="changeTheme('orange')"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label style="display: flex; align-items: center; justify-content: space-between;">
+                                <span id="darkModeLabel">الوضع الداكن</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="darkMode" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </label>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label style="display: flex; align-items: center; justify-content: space-between;">
+                                <span id="animationsLabel">الرسوم المتحركة</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="animations" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </label>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label id="fontSizeLabel">حجم الخط</label>
+                            <select id="fontSize">
+                                <option value="small">صغير</option>
+                                <option value="medium" selected>متوسط</option>
+                                <option value="large">كبير</option>
+                                <option value="x-large">كبير جداً</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-success" onclick="saveThemeSettings()" id="saveThemeButton">💾 حفظ المظهر</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="previewTitle">👁️ معاينة المظهر</h3>
+                        
+                        <div style="background: var(--card-background); padding: 20px; border-radius: 10px; margin-bottom: 15px;">
+                            <h4 style="color: var(--primary-color); margin-bottom: 10px;">عنوان البطاقة</h4>
+                            <p style="color: var(--text-color);">هذا نموذج لنص داخل البطاقة مع الألوان المحددة.</p>
+                            <button class="btn" style="margin-top: 10px;">زر تجريبي</button>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px;">
+                            <span class="badge badge-success">نجاح</span>
+                            <span class="badge badge-warning">تحذير</span>
+                            <span class="badge badge-danger">خطأ</span>
+                        </div>
+                        
+                        <div style="margin-top: 15px;">
+                            <p style="color: var(--text-secondary); font-size: 14px;">
+                                <span id="currentThemeText">اللون الحالي:</span> 
+                                <span id="currentThemeName" style="color: var(--primary-color); font-weight: bold;">أزرق</span>
+                            </p>
+                            <p style="color: var(--text-secondary); font-size: 14px;">
+                                <span id="currentModeText">الوضع الحالي:</span> 
+                                <span id="currentModeName" style="color: var(--primary-color); font-weight: bold;">داكن</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="resetTitle">🔄 إعادة التعيين</h3>
+                        
+                        <p style="color: var(--text-secondary); margin-bottom: 15px;" id="resetDescription">
+                            يمكنك إعادة تعيين جميع الإعدادات للقيم الافتراضية.
+                        </p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button class="btn btn-warning" onclick="resetTheme()" id="resetThemeButton">🔄 إعادة تعيين المظهر</button>
+                            <button class="btn btn-warning" onclick="resetSettings()" id="resetSettingsButton">🔄 إعادة تعيين الإعدادات</button>
+                            <button class="btn btn-danger" onclick="resetAll()" id="resetAllButton">🗑️ إعادة تعيين كل شيء</button>
+                        </div>
+                        
+                        <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--text-secondary);">
+                            <p style="color: var(--text-secondary); font-size: 12px;" id="resetWarning">
+                                ⚠️ تحذير: إعادة التعيين الكامل سيحذف جميع الإعدادات والبيانات المحفوظة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- النسخ الاحتياطي -->
+            <div id="backup" class="tab-content">
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="backupTitle">💾 النسخ الاحتياطي</h3>
+                        
+                        <div class="input-group">
+                            <label id="backupFrequencyLabel">مدة الاحتفاظ بالنسخ (أيام)</label>
+                            <input type="number" id="backupRetention" value="30" min="7" max="365">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label style="display: flex; align-items: center; justify-content: space-between;">
+                                <span id="autoBackupLabel">نسخ احتياطي تلقائي</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="autoBackup" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </label>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label id="backupTimeLabel">وقت النسخ الاحتياطي</label>
+                            <input type="time" id="backupTime" value="02:00">
+                        </div>
+                        
+                        <button class="btn btn-success" onclick="saveBackupSettings()" id="saveBackupButton">💾 حفظ إعدادات النسخ</button>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="backupActionsTitle">🔄 إجراءات النسخ</h3>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button class="btn" onclick="createBackup()" id="createBackupButton">💾 إنشاء نسخة احتياطية</button>
+                            <button class="btn btn-success" onclick="restoreBackup()" id="restoreBackupButton">🔄 استعادة نسخة</button>
+                            <button class="btn btn-warning" onclick="exportAllData()" id="exportAllButton">📥 تصدير كل البيانات</button>
+                            <button class="btn btn-danger" onclick="deleteOldBackups()" id="deleteOldButton">🗑️ حذف النسخ القديمة</button>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <p style="color: var(--text-secondary); font-size: 14px;">
+                                <span id="lastBackupText">آخر نسخة احتياطية:</span>
+                                <span id="lastBackupDate" style="color: var(--primary-color); font-weight: bold;">لم يتم إنشاء نسخ</span>
+                            </p>
+                            <p style="color: var(--text-secondary); font-size: 14px;">
+                                <span id="backupSizeText">حجم النسخ الاحتياطية:</span>
+                                <span id="backupSize" style="color: var(--primary-color); font-weight: bold;">0 KB</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;" id="backupListTitle">📋 قائمة النسخ</h3>
+                        
+                        <div id="backupList" style="height: 300px; overflow-y: auto; background: rgba(15, 23, 42, 0.8); padding: 15px; border-radius: 10px;">
+                            <p style="color: var(--text-secondary); text-align: center;" id="noBackupsText">لا توجد نسخ احتياطية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الفوتر -->
+        <div style="text-align: center; margin-top: 50px; padding: 20px; color: var(--text-secondary); border-top: 1px solid #334155;">
+            <p id="footerText">© 2024 النظام الإداري الكامل | جميع الحقوق محفوظة</p>
+            <p style="margin-top: 10px; font-size: 14px;">
+                <span id="versionText">الإصدار:</span> 
+                <span id="versionNumber" style="color: var(--primary-color);">3.0.0</span>
+            </p>
+            <p style="margin-top: 5px; font-size: 12px; color: var(--text-secondary);" id="footerNote">
+                تم التطوير بواسطة فريق SecureAdmin
+            </p>
+        </div>
+    </div>
+
+    <!-- المودال لإضافة مستخدم -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color);" id="addUserModalTitle">➕ إضافة مستخدم جديد</h3>
+                <button onclick="closeModal()" style="background: none; border: none; color: var(--text-secondary); font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            
+            <div class="input-group">
+                <label id="modalNameLabel">اسم المستخدم</label>
+                <input type="text" id="newUserName" placeholder="أحمد محمد">
+            </div>
+            
+            <div class="input-group">
+                <label id="modalEmailLabel">البريد الإلكتروني</label>
+                <input type="email" id="newUserEmail" placeholder="user@example.com">
+            </div>
+            
+            <div class="input-group">
+                <label id="modalPasswordLabel">كلمة المرور</label>
+                <input type="password" id="newUserPassword" placeholder="********">
+            </div>
+            
+            <div class="input-group">
+                <label id="modalRoleLabel">الدور</label>
+                <select id="newUserRole">
+                    <option value="user" id="roleUser">مستخدم</option>
+                    <option value="admin" id="roleAdmin">مدير</option>
+                    <option value="moderator" id="roleModerator">مشرف</option>
+                </select>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn" onclick="addNewUser()" id="modalAddButton">➕ إضافة</button>
+                <button class="btn btn-danger" onclick="closeModal()" id="modalCancelButton">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال اللغة -->
+    <div id="languageModal" class="modal">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="color: var(--primary-color);" id="languageModalTitle">🌐 تغيير اللغة</h3>
+                <button onclick="closeLanguageModal()" style="background: none; border: none; color: var(--text-secondary); font-size: 24px; cursor: pointer;">×</button>
+            </div>
+            
+            <div class="input-group">
+                <label id="selectLanguageLabel">اختر اللغة</label>
+                <select id="languageSelect" onchange="changeLanguage(this.value)">
+                    <option value="ar" selected>العربية</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                    <option value="es">Español</option>
+                </select>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <h4 style="color: var(--primary-color); margin-bottom: 10px;" id="previewTitleLang">معاينة:</h4>
+                <div style="background: rgba(15, 23, 42, 0.8); padding: 15px; border-radius: 10px;">
+                    <p id="languagePreview">مرحباً! هذا نموذج لنص باللغة المختارة.</p>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-success" onclick="saveLanguage()" id="saveLanguageButton">💾 حفظ</button>
+                <button class="btn btn-danger" onclick="closeLanguageModal()" id="cancelLanguageButton">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========== المتغيرات العامة ===========
+        let currentUser = null;
+        let users = [];
+        let logs = [];
+        let charts = {};
+        let currentLanguage = 'ar';
+        let currentTheme = 'blue';
+        let isDarkMode = true;
+        
+        // =========== قواميس اللغات ===========
+        const languages = {
+            ar: {
+                // شاشة الدخول
+                loginTitle: 'تسجيل الدخول',
+                loginSubtitle: 'أدخل بيانات الدخول للوصول للنظام',
+                emailLabel: 'البريد الإلكتروني',
+                passwordLabel: 'كلمة المرور',
+                rememberLabel: 'تذكرني',
+                loginButtonText: '🚀 تسجيل الدخول',
+                signupButtonText: '📝 إنشاء حساب جديد',
+                resetEmailLabel: 'البريد الإلكتروني',
+                resetButton: 'إرسال رابط التعيين',
+                cancelButton: 'إلغاء',
+                demoCredentials: 'بيانات تجريبية:',
+                demoTip: 'أو إنشاء حساب جديد',
+                
+                // النظام الرئيسي
+                systemTitle: '🔥 النظام الإداري الكامل',
+                welcomeText: 'مرحباً',
+                themeToggleButton: '🌙',
+                languageButton: '🌐',
+                logoutBtn: '🚪 تسجيل خروج',
+                
+                // التبويبات
+                dashboardText: 'لوحة التحكم',
+                usersText: 'المستخدمين',
+                logsText: 'السجلات',
+                settingsText: 'الإعدادات',
+                themesText: 'المظهر',
+                backupText: 'النسخ الاحتياطي',
+                
+                // لوحة التحكم
+                statsTitle: '📊 إحصائيات النظام',
+                activityTitle: '📈 نشاط النظام',
+                alertsTitle: '🔔 التنبيهات',
+                performanceTitle: '📊 أداء النظام',
+                
+                // إدارة المستخدمين
+                usersManagementTitle: '👥 إدارة المستخدمين',
+                searchUserLabel: 'البحث عن مستخدم',
+                addUserButton: '➕ إضافة مستخدم',
+                exportUsersButton: '📥 تصدير البيانات',
+                refreshUsersButton: '🔄 تحديث القائمة',
+                colNumber: '#',
+                colName: 'الإسم',
+                colEmail: 'الإيميل',
+                colRole: 'الدور',
+                colStatus: 'الحالة',
+                colLastLogin: 'آخر دخول',
+                colActions: 'الإجراءات',
+                
+                // السجلات
+                logsTitle: '📝 سجلات النظام',
+                filterAll: 'كل السجلات',
+                filterLogin: 'تسجيلات الدخول',
+                filterSecurity: 'أحداث أمنية',
+                filterError: 'الأخطاء',
+                clearLogsButton: '🗑️ مسح السجلات',
+                exportLogsButton: '📥 تصدير السجلات',
+                logDate: 'التاريخ',
+                logUser: 'المستخدم',
+                logAction: 'الإجراء',
+                logDetails: 'التفاصيل',
+                logIP: 'IP',
+                logActions: 'الإجراءات',
+                
+                // الإعدادات
+                systemSettingsTitle: '⚙️ إعدادات النظام',
+                systemNameLabel: 'اسم النظام',
+                timezoneLabel: 'المنطقة الزمنية',
+                dateFormatLabel: 'تنسيق التاريخ',
+                itemsPerPageLabel: 'عدد العناصر في الصفحة',
+                saveSettingsButton: '💾 حفظ الإعدادات',
+                securitySettingsTitle: '🔐 إعدادات الأمان',
+                autoLogoutLabel: 'تسجيل خروج تلقائي',
+                sessionTimeoutLabel: 'مهلة الجلسة (دقائق)',
+                loginAttemptsLabel: 'محاولات الدخول المسموحة',
+                passwordExpiryLabel: 'انتهاء صلاحية كلمة المرور (أيام)',
+                saveSecurityButton: '💾 حفظ إعدادات الأمان',
+                passwordChangeTitle: '🔑 تغيير كلمة المرور',
+                currentPasswordLabel: 'كلمة المرور الحالية',
+                newPasswordLabel: 'كلمة المرور الجديدة',
+                confirmPasswordLabel: 'تأكيد كلمة المرور',
+                changePasswordButton: '🔑 تغيير كلمة المرور',
+                
+                // المظهر
+                themeTitle: '🎨 تخصيص المظهر',
+                themeSelectLabel: 'اختر اللون الرئيسي',
+                darkModeLabel: 'الوضع الداكن',
+                animationsLabel: 'الرسوم المتحركة',
+                fontSizeLabel: 'حجم الخط',
+                saveThemeButton: '💾 حفظ المظهر',
+                previewTitle: '👁️ معاينة المظهر',
+                currentThemeText: 'اللون الحالي:',
+                currentModeText: 'الوضع الحالي:',
+                resetTitle: '🔄 إعادة التعيين',
+                resetDescription: 'يمكنك إعادة تعيين جميع الإعدادات للقيم الافتراضية.',
+                resetThemeButton: '🔄 إعادة تعيين المظهر',
+                resetSettingsButton: '🔄 إعادة تعيين الإعدادات',
+                resetAllButton: '🗑️ إعادة تعيين كل شيء',
+                resetWarning: '⚠️ تحذير: إعادة التعيين الكامل سيحذف جميع الإعدادات والبيانات المحفوظة.',
+                
+                // النسخ الاحتياطي
+                backupTitle: '💾 النسخ الاحتياطي',
+                backupFrequencyLabel: 'مدة الاحتفاظ بالنسخ (أيام)',
+                autoBackupLabel: 'نسخ احتياطي تلقائي',
+                backupTimeLabel: 'وقت النسخ الاحتياطي',
+                saveBackupButton: '💾 حفظ إعدادات النسخ',
+                backupActionsTitle: '🔄 إجراءات النسخ',
+                createBackupButton: '💾 إنشاء نسخة احتياطية',
+                restoreBackupButton: '🔄 استعادة نسخة',
+                exportAllButton: '📥 تصدير كل البيانات',
+                deleteOldButton: '🗑️ حذف النسخ القديمة',
+                lastBackupText: 'آخر نسخة احتياطية:',
+                backupSizeText: 'حجم النسخ الاحتياطية:',
+                backupListTitle: '📋 قائمة النسخ',
+                noBackupsText: 'لا توجد نسخ احتياطية',
+                
+                // المودال
+                addUserModalTitle: '➕ إضافة مستخدم جديد',
+                modalNameLabel: 'اسم المستخدم',
+                modalEmailLabel: 'البريد الإلكتروني',
+                modalPasswordLabel: 'كلمة المرور',
+                modalRoleLabel: 'الدور',
+                roleUser: 'مستخدم',
+                roleAdmin: 'مدير',
+                roleModerator: 'مشرف',
+                modalAddButton: '➕ إضافة',
+                modalCancelButton: 'إلغاء',
+                
+                // مودال اللغة
+                languageModalTitle: '🌐 تغيير اللغة',
+                selectLanguageLabel: 'اختر اللغة',
+                saveLanguageButton: '💾 حفظ',
+                cancelLanguageButton: 'إلغاء',
+                previewTitleLang: 'معاينة:',
+                languagePreview: 'مرحباً! هذا نموذج لنص باللغة المختارة.',
+                
+                // الفوتر
+                footerText: '© 2024 النظام الإداري الكامل | جميع الحقوق محفوظة',
+                versionText: 'الإصدار:',
+                footerNote: 'تم التطوير بواسطة فريق SecureAdmin'
+            },
+            en: {
+                // Login Screen
+                loginTitle: 'Login',
+                loginSubtitle: 'Enter your credentials to access the system',
+                emailLabel: 'Email',
+                passwordLabel: 'Password',
+                rememberLabel: 'Remember me',
+                loginButtonText: '🚀 Login',
+                signupButtonText: '📝 Create Account',
+                resetEmailLabel: 'Email',
+                resetButton: 'Send Reset Link',
+                cancelButton: 'Cancel',
+                demoCredentials: 'Demo credentials:',
+                demoTip: 'Or create new account',
+                
+                // Main System
+                systemTitle: '🔥 Complete Admin System',
+                welcomeText: 'Welcome',
+                themeToggleButton: '🌙',
+                languageButton: '🌐',
+                logoutBtn: '🚪 Logout',
+                
+                // Tabs
+                dashboardText: 'Dashboard',
+                usersText: 'Users',
+                logsText: 'Logs',
+                settingsText: 'Settings',
+                themesText: 'Themes',
+                backupText: 'Backup',
+                
+                // Dashboard
+                statsTitle: '📊 System Statistics',
+                activityTitle: '📈 System Activity',
+                alertsTitle: '🔔 Alerts',
+                performanceTitle: '📊 System Performance',
+                
+                // Users Management
+                usersManagementTitle: '👥 Users Management',
+                searchUserLabel: 'Search users',
+                addUserButton: '➕ Add User',
+                exportUsersButton: '📥 Export Data',
+                refreshUsersButton: '🔄 Refresh List',
+                colNumber: '#',
+                colName: 'Name',
+                colEmail: 'Email',
+                colRole: 'Role',
+                colStatus: 'Status',
+                colLastLogin: 'Last Login',
+                colActions: 'Actions',
+                
+                // Logs
+                logsTitle: '📝 System Logs',
+                filterAll: 'All Logs',
+                filterLogin: 'Login Logs',
+                filterSecurity: 'Security Events',
+                filterError: 'Errors',
+                clearLogsButton: '🗑️ Clear Logs',
+                exportLogsButton: '📥 Export Logs',
+                logDate: 'Date',
+                logUser: 'User',
+                logAction: 'Action',
+                logDetails: 'Details',
+                logIP: 'IP',
+                logActions: 'Actions',
+                
+                // Settings
+                systemSettingsTitle: '⚙️ System Settings',
+                systemNameLabel: 'System Name',
+                timezoneLabel: 'Timezone',
+                dateFormatLabel: 'Date Format',
+                itemsPerPageLabel: 'Items per page',
+                saveSettingsButton: '💾 Save Settings',
+                securitySettingsTitle: '🔐 Security Settings',
+                autoLogoutLabel: 'Auto logout',
+                sessionTimeoutLabel: 'Session timeout (minutes)',
+                loginAttemptsLabel: 'Allowed login attempts',
+                passwordExpiryLabel: 'Password expiry (days)',
+                saveSecurityButton: '💾 Save Security',
+                passwordChangeTitle: '🔑 Change Password',
+                currentPasswordLabel: 'Current Password',
+                newPasswordLabel: 'New Password',
+                confirmPasswordLabel: 'Confirm Password',
+                changePasswordButton: '🔑 Change Password',
+                
+                // Themes
+                themeTitle: '🎨 Customize Appearance',
+                themeSelectLabel: 'Choose primary color',
+                darkModeLabel: 'Dark Mode',
+                animationsLabel: 'Animations',
+                fontSizeLabel: 'Font Size',
+                saveThemeButton: '💾 Save Theme',
+                previewTitle: '👁️ Preview',
+                currentThemeText: 'Current color:',
+                currentModeText: 'Current mode:',
+                resetTitle: '🔄 Reset',
+                resetDescription: 'You can reset all settings to default values.',
+                resetThemeButton: '🔄 Reset Theme',
+                resetSettingsButton: '🔄 Reset Settings',
+                resetAllButton: '🗑️ Reset All',
+                resetWarning: '⚠️ Warning: Full reset will delete all saved settings and data.',
+                
+                // Backup
+                backupTitle: '💾 Backup',
+                backupFrequencyLabel: 'Backup retention (days)',
+                autoBackupLabel: 'Auto backup',
+                backupTimeLabel: 'Backup time',
+                saveBackupButton: '💾 Save Backup Settings',
+                backupActionsTitle: '🔄 Backup Actions',
+                createBackupButton: '💾 Create Backup',
+                restoreBackupButton: '🔄 Restore Backup',
+                exportAllButton: '📥 Export All Data',
+                deleteOldButton: '🗑️ Delete Old Backups',
+                lastBackupText: 'Last backup:',
+                backupSizeText: 'Backup size:',
+                backupListTitle: '📋 Backup List',
+                noBackupsText: 'No backups available',
+                
+                // Modals
+                addUserModalTitle: '➕ Add New User',
+                modalNameLabel: 'Username',
+                modalEmailLabel: 'Email',
+                modalPasswordLabel: 'Password',
+                modalRoleLabel: 'Role',
+                roleUser: 'User',
+                roleAdmin: 'Admin',
+                roleModerator: 'Moderator',
+                modalAddButton: '➕ Add',
+                modalCancelButton: 'Cancel',
+                
+                // Language Modal
+                languageModalTitle: '🌐 Change Language',
+                selectLanguageLabel: 'Select Language',
+                saveLanguageButton: '💾 Save',
+                cancelLanguageButton: 'Cancel',
+                previewTitleLang: 'Preview:',
+                languagePreview: 'Hello! This is a sample text in the selected language.',
+                
+                // Footer
+                footerText: '© 2024 Complete Admin System | All rights reserved',
+                versionText: 'Version:',
+                footerNote: 'Developed by SecureAdmin Team'
+            },
+            fr: {
+                // Écran de connexion
+                loginTitle: 'Connexion',
+                loginSubtitle: 'Entrez vos identifiants pour accéder au système',
+                emailLabel: 'E-mail',
+                passwordLabel: 'Mot de passe',
+                rememberLabel: 'Se souvenir de moi',
+                loginButtonText: '🚀 Connexion',
+                signupButtonText: '📝 Créer un compte',
+                resetEmailLabel: 'E-mail',
+                resetButton: 'Envoyer le lien de réinitialisation',
+                cancelButton: 'Annuler',
+                demoCredentials: 'Identifiants de démonstration:',
+                demoTip: 'Ou créer un nouveau compte',
+                
+                // Système principal
+                systemTitle: '🔥 Système Administratif Complet',
+                welcomeText: 'Bienvenue',
+                themeToggleButton: '🌙',
+                languageButton: '🌐',
+                logoutBtn: '🚪 Déconnexion',
+                
+                // Onglets
+                dashboardText: 'Tableau de bord',
+                usersText: 'Utilisateurs',
+                logsText: 'Journaux',
+                settingsText: 'Paramètres',
+                themesText: 'Thèmes',
+                backupText: 'Sauvegarde',
+                
+                // Tableau de bord
+                statsTitle: '📊 Statistiques du système',
+                activityTitle: '📈 Activité du système',
+                alertsTitle: '🔔 Alertes',
+                performanceTitle: '📊 Performances du système',
+                
+                // Gestion des utilisateurs
+                usersManagementTitle: '👥 Gestion des utilisateurs',
+                searchUserLabel: 'Rechercher des utilisateurs',
+                addUserButton: '➕ Ajouter un utilisateur',
+                exportUsersButton: '📥 Exporter les données',
+                refreshUsersButton: '🔄 Actualiser la liste',
+                colNumber: '#',
+                colName: 'Nom',
+                colEmail: 'E-mail',
+                colRole: 'Rôle',
+                colStatus: 'Statut',
+                colLastLogin: 'Dernière connexion',
+                colActions: 'Actions',
+                
+                // Journaux
+                logsTitle: '📝 Journaux du système',
+                filterAll: 'Tous les journaux',
+                filterLogin: 'Journaux de connexion',
+                filterSecurity: 'Événements de sécurité',
+                filterError: 'Erreurs',
+                clearLogsButton: '🗑️ Effacer les journaux',
+                exportLogsButton: '📥 Exporter les journaux',
+                logDate: 'Date',
+                logUser: 'Utilisateur',
+                logAction: 'Action',
+                logDetails: 'Détails',
+                logIP: 'IP',
+                logActions: 'Actions',
+                
+                // Paramètres
+                systemSettingsTitle: '⚙️ Paramètres du système',
+                systemNameLabel: 'Nom du système',
+                timezoneLabel: 'Fuseau horaire',
+                dateFormatLabel: 'Format de date',
+                itemsPerPageLabel: 'Éléments par page',
+                saveSettingsButton: '💾 Enregistrer les paramètres',
+                securitySettingsTitle: '🔐 Paramètres de sécurité',
+                autoLogoutLabel: 'Déconnexion automatique',
+                sessionTimeoutLabel: 'Délai de session (minutes)',
+                loginAttemptsLabel: 'Tentatives de connexion autorisées',
+                passwordExpiryLabel: 'Expiration du mot de passe (jours)',
+                saveSecurityButton: '💾 Enregistrer la sécurité',
+                passwordChangeTitle: '🔑 Changer le mot de passe',
+                currentPasswordLabel: 'Mot de passe actuel',
+                newPasswordLabel: 'Nouveau mot de passe',
+                confirmPasswordLabel: 'Confirmer le mot de passe',
+                changePasswordButton: '🔑 Changer le mot de passe',
+                
+                // Thèmes
+                themeTitle: '🎨 Personnaliser l\'apparence',
+                themeSelectLabel: 'Choisir la couleur principale',
+                darkModeLabel: 'Mode sombre',
+                animationsLabel: 'Animations',
+                fontSizeLabel: 'Taille de police',
+                saveThemeButton: '💾 Enregistrer le thème',
+                previewTitle: '👁️ Aperçu',
+                currentThemeText: 'Couleur actuelle:',
+                currentModeText: 'Mode actuel:',
+                resetTitle: '🔄 Réinitialiser',
+                resetDescription: 'Vous pouvez réinitialiser tous les paramètres aux valeurs par défaut.',
+                resetThemeButton: '🔄 Réinitialiser le thème',
+                resetSettingsButton: '🔄 Réinitialiser les paramètres',
+                resetAllButton: '🗑️ Tout réinitialiser',
+                resetWarning: '⚠️ Attention: La réinitialisation complète supprimera tous les paramètres et données enregistrés.',
+                
+                // Sauvegarde
+                backupTitle: '💾 Sauvegarde',
+                backupFrequencyLabel: 'Rétention des sauvegardes (jours)',
+                autoBackupLabel: 'Sauvegarde automatique',
+                backupTimeLabel: 'Heure de sauvegarde',
+                saveBackupButton: '💾 Enregistrer les paramètres de sauvegarde',
+                backupActionsTitle: '🔄 Actions de sauvegarde',
+                createBackupButton: '💾 Créer une sauvegarde',
+                restoreBackupButton: '🔄 Restaurer la sauvegarde',
+                exportAllButton: '📥 Exporter toutes les données',
+                deleteOldButton: '🗑️ Supprimer les anciennes sauvegardes',
+                lastBackupText: 'Dernière sauvegarde:',
+                backupSizeText: 'Taille des sauvegardes:',
+                backupListTitle: '📋 Liste des sauvegardes',
+                noBackupsText: 'Aucune sauvegarde disponible',
+                
+                // Modales
+                addUserModalTitle: '➕ Ajouter un nouvel utilisateur',
+                modalNameLabel: 'Nom d\'utilisateur',
+                modalEmailLabel: 'E-mail',
+                modalPasswordLabel: 'Mot de passe',
+                modalRoleLabel: 'Rôle',
+                roleUser: 'Utilisateur',
+                roleAdmin: 'Administrateur',
+                roleModerator: 'Modérateur',
+                modalAddButton: '➕ Ajouter',
+                modalCancelButton: 'Annuler',
+                
+                // Modale de langue
+                languageModalTitle: '🌐 Changer la langue',
+                selectLanguageLabel: 'Sélectionner la langue',
+                saveLanguageButton: '💾 Enregistrer',
+                cancelLanguageButton: 'Annuler',
+                previewTitleLang: 'Aperçu:',
+                languagePreview: 'Bonjour! Ceci est un exemple de texte dans la langue sélectionnée.',
+                
+                // Pied de page
+                footerText: '© 2024 Système Administratif Complet | Tous droits réservés',
+                versionText: 'Version:',
+                footerNote: 'Développé par l\'équipe SecureAdmin'
+            },
+            es: {
+                // Pantalla de inicio de sesión
+                loginTitle: 'Iniciar sesión',
+                loginSubtitle: 'Ingrese sus credenciales para acceder al sistema',
+                emailLabel: 'Correo electrónico',
+                passwordLabel: 'Contraseña',
+                rememberLabel: 'Recordarme',
+                loginButtonText: '🚀 Iniciar sesión',
+                signupButtonText: '📝 Crear cuenta',
+                resetEmailLabel: 'Correo electrónico',
+                resetButton: 'Enviar enlace de restablecimiento',
+                cancelButton: 'Cancelar',
+                demoCredentials: 'Credenciales de demostración:',
+                demoTip: 'O crear nueva cuenta',
+                
+                // Sistema principal
+                systemTitle: '🔥 Sistema Administrativo Completo',
+                welcomeText: 'Bienvenido',
+                themeToggleButton: '🌙',
+                languageButton: '🌐',
+                logoutBtn: '🚪 Cerrar sesión',
+                
+                // Pestañas
+                dashboardText: 'Tablero',
+                usersText: 'Usuarios',
+                logsText: 'Registros',
+                settingsText: 'Configuración',
+                themesText: 'Temas',
+                backupText: 'Copia de seguridad',
+                
+                // Tablero
+                statsTitle: '📊 Estadísticas del sistema',
+                activityTitle: '📈 Actividad del sistema',
+                alertsTitle: '🔔 Alertas',
+                performanceTitle: '📊 Rendimiento del sistema',
+                
+                // Gestión de usuarios
+                usersManagementTitle: '👥 Gestión de usuarios',
+                searchUserLabel: 'Buscar usuarios',
+                addUserButton: '➕ Agregar usuario',
+                exportUsersButton: '📥 Exportar datos',
+                refreshUsersButton: '🔄 Actualizar lista',
+                colNumber: '#',
+                colName: 'Nombre',
+                colEmail: 'Correo electrónico',
+                colRole: 'Rol',
+                colStatus: 'Estado',
+                colLastLogin: 'Último inicio',
+                colActions: 'Acciones',
+                
+                // Registros
+                logsTitle: '📝 Registros del sistema',
+                filterAll: 'Todos los registros',
+                filterLogin: 'Registros de inicio',
+                filterSecurity: 'Eventos de seguridad',
+                filterError: 'Errores',
+                clearLogsButton: '🗑️ Borrar registros',
+                exportLogsButton: '📥 Exportar registros',
+                logDate: 'Fecha',
+                logUser: 'Usuario',
+                logAction: 'Acción',
+                logDetails: 'Detalles',
+                logIP: 'IP',
+                logActions: 'Acciones',
+                
+                // Configuración
+                systemSettingsTitle: '⚙️ Configuración del sistema',
+                systemNameLabel: 'Nombre del sistema',
+                timezoneLabel: 'Zona horaria',
+                dateFormatLabel: 'Formato de fecha',
+                itemsPerPageLabel: 'Elementos por página',
+                saveSettingsButton: '💾 Guardar configuración',
+                securitySettingsTitle: '🔐 Configuración de seguridad',
+                autoLogoutLabel: 'Cierre automático',
+                sessionTimeoutLabel: 'Tiempo de sesión (minutos)',
+                loginAttemptsLabel: 'Intentos de inicio permitidos',
+                passwordExpiryLabel: 'Caducidad de contraseña (días)',
+                saveSecurityButton: '💾 Guardar seguridad',
+                passwordChangeTitle: '🔑 Cambiar contraseña',
+                currentPasswordLabel: 'Contraseña actual',
+                newPasswordLabel: 'Nueva contraseña',
+                confirmPasswordLabel: 'Confirmar contraseña',
+                changePasswordButton: '🔑 Cambiar contraseña',
+                
+                // Temas
+                themeTitle: '🎨 Personalizar apariencia',
+                themeSelectLabel: 'Elegir color principal',
+                darkModeLabel: 'Modo oscuro',
+                animationsLabel: 'Animaciones',
+                fontSizeLabel: 'Tamaño de fuente',
+                saveThemeButton: '💾 Guardar tema',
+                previewTitle: '👁️ Vista previa',
+                currentThemeText: 'Color actual:',
+                currentModeText: 'Modo actual:',
+                resetTitle: '🔄 Restablecer',
+                resetDescription: 'Puede restablecer toda la configuración a los valores predeterminados.',
+                resetThemeButton: '🔄 Restablecer tema',
+                resetSettingsButton: '🔄 Restablecer configuración',
+                resetAllButton: '🗑️ Restablecer todo',
+                resetWarning: '⚠️ Advertencia: El restablecimiento completo eliminará toda la configuración y datos guardados.',
+                
+                // Copia de seguridad
+                backupTitle: '💾 Copia de seguridad',
+                backupFrequencyLabel: 'Retención de copias (días)',
+                autoBackupLabel: 'Copia automática',
+                backupTimeLabel: 'Hora de copia',
+                saveBackupButton: '💾 Guardar configuración',
+                backupActionsTitle: '🔄 Acciones de copia',
+                createBackupButton: '💾 Crear copia',
+                restoreBackupButton: '🔄 Restaurar copia',
+                exportAllButton: '📥 Exportar todo',
+                deleteOldButton: '🗑️ Eliminar copias viejas',
+                lastBackupText: 'Última copia:',
+                backupSizeText: 'Tamaño de copias:',
+                backupListTitle: '📋 Lista de copias',
+                noBackupsText: 'No hay copias disponibles',
+                
+                // Modales
+                addUserModalTitle: '➕ Agregar nuevo usuario',
+                modalNameLabel: 'Nombre de usuario',
+                modalEmailLabel: 'Correo electrónico',
+                modalPasswordLabel: 'Contraseña',
+                modalRoleLabel: 'Rol',
+                roleUser: 'Usuario',
+                roleAdmin: 'Administrador',
+                roleModerator: 'Moderador',
+                modalAddButton: '➕ Agregar',
+                modalCancelButton: 'Cancelar',
+                
+                // Modal de idioma
+                languageModalTitle: '🌐 Cambiar idioma',
+                selectLanguageLabel: 'Seleccionar idioma',
+                saveLanguageButton: '💾 Guardar',
+                cancelLanguageButton: 'Cancelar',
+                previewTitleLang: 'Vista previa:',
+                languagePreview: '¡Hola! Este es un texto de ejemplo en el idioma seleccionado.',
+                
+                // Pie de página
+                footerText: '© 2024 Sistema Administrativo Completo | Todos los derechos reservados',
+                versionText: 'Versión:',
+                footerNote: 'Desarrollado por el equipo SecureAdmin'
+            }
+        };
+
+        // =========== تهيئة النظام ===========
+        document.addEventListener('DOMContentLoaded', function() {
+            // تحميل الإعدادات المحفوظة
+            loadSettings();
+            
+            // تطبيق اللغة
+            applyLanguage(currentLanguage);
+            
+            // تطبيق الثيم
+            applyTheme(currentTheme, isDarkMode);
+            
+            // تحميل البيانات
+            loadData();
+            
+            // تهيئة الرسوم البيانية
+            initializeCharts();
+            
+            // التحقق من حالة الدخول
+            checkLoginStatus();
+            
+            // تحديث التنبيهات
+            updateAlerts();
+            
+            // تحديث البيانات كل 30 ثانية
+            setInterval(updateStats, 30000);
+            setInterval(updateCharts, 30000);
+        });
+
+        // =========== تحميل الإعدادات ===========
+        function loadSettings() {
+            // تحميل اللغة
+            const savedLanguage = localStorage.getItem('adminLanguage');
+            if (savedLanguage) currentLanguage = savedLanguage;
+            
+            // تحميل الثيم
+            const savedTheme = localStorage.getItem('adminTheme');
+            if (savedTheme) currentTheme = savedTheme;
+            
+            // تحميل وضع الداكن
+            const savedDarkMode = localStorage.getItem('adminDarkMode');
+            if (savedDarkMode !== null) isDarkMode = JSON.parse(savedDarkMode);
+            
+            // تحميل المستخدمين
+            const savedUsers = localStorage.getItem('adminUsers');
+            if (savedUsers) {
+                users = JSON.parse(savedUsers);
+            } else {
+                // بيانات افتراضية
+                users = [
+                    {
+                        id: 1,
+                        name: 'مدير النظام',
+                        email: 'admin@admin.com',
+                        password: 'Admin123!',
+                        role: 'admin',
+                        status: 'active',
+                        lastLogin: new Date().toLocaleString('ar-SA'),
+                        createdAt: '2024-01-01'
+                    }
+                ];
+            }
+            
+            // تحميل السجلات
+            const savedLogs = localStorage.getItem('adminLogs');
+            if (savedLogs) {
+                logs = JSON.parse(savedLogs);
+            } else {
+                logs = [
+                    {
+                        id: 1,
+                        date: new Date().toLocaleString('ar-SA'),
+                        user: 'system',
+                        action: 'تهيئة النظام',
+                        details: 'تم تشغيل النظام للمرة الأولى',
+                        ip: '127.0.0.1'
+                    }
+                ];
+            }
+            
+            // تحميل إعدادات النظام
+            const savedSettings = localStorage.getItem('adminSettings');
+            if (savedSettings) {
+                const settings = JSON.parse(savedSettings);
+                applySystemSettings(settings);
+            }
+        }
+
+        // =========== تطبيق إعدادات النظام ===========
+        function applySystemSettings(settings) {
+            if (settings.systemName) {
+                document.getElementById('systemName').value = settings.systemName;
+                document.title = settings.systemName + ' - النظام الإداري';
+            }
+            if (settings.timezone) document.getElementById('timezone').value = settings.timezone;
+            if (settings.dateFormat) document.getElementById('dateFormat').value = settings.dateFormat;
+            if (settings.itemsPerPage) document.getElementById('itemsPerPage').value = settings.itemsPerPage;
+            if (settings.autoLogout !== undefined) document.getElementById('autoLogout').checked = settings.autoLogout;
+            if (settings.sessionTimeout) document.getElementById('sessionTimeout').value = settings.sessionTimeout;
+            if (settings.loginAttempts) document.getElementById('loginAttempts').value = settings.loginAttempts;
+            if (settings.passwordExpiry) document.getElementById('passwordExpiry').value = settings.passwordExpiry;
+            if (settings.backupRetention) document.getElementById('backupRetention').value = settings.backupRetention;
+            if (settings.autoBackup !== undefined) document.getElementById('autoBackup').checked = settings.autoBackup;
+            if (settings.backupTime) document.getElementById('backupTime').value = settings.backupTime;
+            if (settings.darkMode !== undefined) {
+                document.getElementById('darkMode').checked = settings.darkMode;
+                isDarkMode = settings.darkMode;
+            }
+            if (settings.animations !== undefined) document.getElementById('animations').checked = settings.animations;
+            if (settings.fontSize) document.getElementById('fontSize').value = settings.fontSize;
+        }
+
+        // =========== تطبيق اللغة ===========
+        function applyLanguage(lang) {
+            currentLanguage = lang;
+            const dictionary = languages[lang] || languages['ar'];
+            
+            // تحديث كل النصوص
+            Object.keys(dictionary).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = dictionary[key];
+                    } else {
+                        element.textContent = dictionary[key];
+                    }
+                }
+            });
+            
+            // تحديث اتجاه الصفحة للغة الإنجليزية
+            if (lang === 'en') {
+                document.body.dir = 'ltr';
+                document.body.style.textAlign = 'left';
+            } else {
+                document.body.dir = 'rtl';
+                document.body.style.textAlign = 'right';
+            }
+            
+            // حفظ اللغة
+            localStorage.setItem('adminLanguage', lang);
+        }
+
+        // =========== تطبيق الثيم ===========
+        function applyTheme(theme, darkMode) {
+            currentTheme = theme;
+            isDarkMode = darkMode;
+            
+            // إزالة كل الثيمات
+            document.body.classList.remove('theme-blue', 'theme-green', 'theme-purple', 'theme-red', 'theme-orange', 'theme-light');
+            
+            // إضافة الثيم المختار
+            document.body.classList.add(`theme-${theme}`);
+            
+            // تطبيق وضع الداكن/الفاتح
+            if (!darkMode) {
+                document.body.classList.add('theme-light');
+                document.getElementById('currentModeName').textContent = currentLanguage === 'ar' ? 'فاتح' : 'Light';
+            } else {
+                document.body.classList.remove('theme-light');
+                document.getElementById('currentModeName').textContent = currentLanguage === 'ar' ? 'داكن' : 'Dark';
+            }
+            
+            // تحديث اسم اللون الحالي
+            const themeNames = {
+                ar: { blue: 'أزرق', green: 'أخضر', purple: 'بنفسجي', red: 'أحمر', orange: 'برتقالي' },
+                en: { blue: 'Blue', green: 'Green', purple: 'Purple', red: 'Red', orange: 'Orange' },
+                fr: { blue: 'Bleu', green: 'Vert', purple: 'Violet', red: 'Rouge', orange: 'Orange' },
+                es: { blue: 'Azul', green: 'Verde', purple: 'Púrpura', red: 'Rojo', orange: 'Naranja' }
+            };
+            
+            document.getElementById('currentThemeName').textContent = 
+                themeNames[currentLanguage]?.[theme] || themeNames['ar'][theme];
+            
+            // تحديث الأزرار النشطة
+            document.querySelectorAll('.theme-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelector(`.theme-option.theme-${theme}`).classList.add('active');
+            
+            // حفظ الثيم
+            localStorage.setItem('adminTheme', theme);
+            localStorage.setItem('adminDarkMode', JSON.stringify(darkMode));
+        }
+
+        // =========== تحميل البيانات ===========
+        function loadData() {
+            // تحديث إحصائيات النظام
+            updateStats();
+            
+            // تحديث قائمة المستخدمين
+            updateUsersTable();
+            
+            // تحديث السجلات
+            updateLogsTable();
+            
+            // تحديث قائمة النسخ الاحتياطية
+            updateBackupList();
+        }
+
+        // =========== التحقق من حالة الدخول ===========
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentAdminUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainSystem();
+            } else {
+                showLoginScreen();
+            }
+        }
+
+        // =========== تسجيل الدخول ===========
+        function login() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (!email || !password) {
+                showAlert(getText('الرجاء إدخال البريد الإلكتروني وكلمة المرور'), 'danger');
+                return;
+            }
+            
+            // البحث عن المستخدم
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                if (user.status !== 'active') {
+                    showAlert(getText('هذا الحساب غير نشط'), 'danger');
+                    return;
+                }
+                
+                currentUser = {
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    role: user.role
+                };
+                
+                // تحديث وقت آخر دخول
+                user.lastLogin = new Date().toLocaleString('ar-SA');
+                saveUsers();
+                
+                // حفظ حالة الدخول
+                localStorage.setItem('currentAdminUser', JSON.stringify(currentUser));
+                
+                // إضافة للسجلات
+                addLog('تسجيل دخول', `تم تسجيل الدخول بنجاح`, user.email);
+                
+                // إظهار النظام
+                showMainSystem();
+                
+                showAlert(getText('تم تسجيل الدخول بنجاح!'), 'success');
+            } else {
+                addLog('محاولة دخول فاشلة', `بيانات دخول خاطئة: ${email}`, 'system');
+                showAlert(getText('البريد الإلكتروني أو كلمة المرور غير صحيحة'), 'danger');
+            }
+        }
+
+        function signUp() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (!email || !password) {
+                showAlert(getText('الرجاء إدخال البريد الإلكتروني وكلمة المرور'), 'danger');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert(getText('كلمة المرور يجب أن تكون 6 أحرف على الأقل'), 'danger');
+                return;
+            }
+            
+            // التحقق من عدم تكرار الإيميل
+            if (users.some(u => u.email === email)) {
+                showAlert(getText('هذا البريد الإلكتروني مسجل بالفعل'), 'danger');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                name: email.split('@')[0],
+                email: email,
+                password: password,
+                role: 'user',
+                status: 'active',
+                lastLogin: null,
+                createdAt: new Date().toLocaleDateString('ar-SA')
+            };
+            
+            users.push(newUser);
+            saveUsers();
+            
+            showAlert(getText('تم إنشاء الحساب بنجاح! يمكنك تسجيل الدخول الآن.'), 'success');
+            addLog('إنشاء حساب', `تم إنشاء حساب جديد: ${email}`, 'system');
+        }
+
+        function showResetPasswordForm() {
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('resetPasswordForm').style.display = 'block';
+        }
+
+        function showLoginForm() {
+            document.getElementById('resetPasswordForm').style.display = 'none';
+            document.getElementById('loginForm').style.display = 'block';
+        }
+
+        function sendResetPassword() {
+            const email = document.getElementById('resetEmail').value.trim();
+            
+            if (!email) {
+                showAlert(getText('الرجاء إدخال البريد الإلكتروني'), 'danger');
+                return;
+            }
+            
+            // التحقق من وجود المستخدم
+            const user = users.find(u => u.email === email);
+            
+            if (user) {
+                // في تطبيق حقيقي، هنا نرسل رسالة بريد إلكتروني
+                showAlert(getText('تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك'), 'success');
+                addLog('طلب إعادة تعيين', `طلب إعادة تعيين كلمة مرور: ${email}`, user.email);
+                showLoginForm();
+            } else {
+                showAlert(getText('البريد الإلكتروني غير مسجل'), 'danger');
+            }
+        }
+
+        // =========== تسجيل الخروج ===========
+        function logout() {
+            if (currentUser) {
+                addLog('تسجيل خروج', `تم تسجيل الخروج من النظام`, currentUser.email);
+                currentUser = null;
+                localStorage.removeItem('currentAdminUser');
+            }
+            
+            showLoginScreen();
+            showAlert(getText('تم تسجيل الخروج بنجاح'), 'info');
+        }
+
+        // =========== إظهار/إخفاء الشاشات ===========
+        function showLoginScreen() {
+            document.getElementById('loginScreen').style.display = 'block';
+            document.getElementById('mainSystem').style.display = 'none';
+        }
+
+        function showMainSystem() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainSystem').style.display = 'block';
+            
+            // تحديث معلومات المستخدم
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('currentUserRole').textContent = 
+                currentUser.role === 'admin' ? getText('مدير النظام') : 
+                currentUser.role === 'moderator' ? getText('مشرف') : getText('مستخدم');
+            
+            // تحديث جميع البيانات
+            updateStats();
+            updateUsersTable();
+            updateLogsTable();
+            showTab('dashboard');
+        }
+
+        // =========== التبويبات ===========
+        function showTab(tabName) {
+            // إخفاء كل المحتوى
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // إلغاء تنشيط كل التبويبات
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // إظهار المحتوى المطلوب
+            document.getElementById(tabName).classList.add('active');
+            
+            // تنشيط التبويب
+            document.querySelector(`[onclick="showTab('${tabName}')"]`).classList.add('active');
+        }
+
+        // =========== تحديث الإحصائيات ===========
+        function updateStats() {
+            const statsContainer = document.getElementById('statsContainer');
+            if (!statsContainer) return;
+            
+            const stats = {
+                totalUsers: users.length,
+                activeUsers: users.filter(u => u.status === 'active').length,
+                todayLogs: logs.filter(l => {
+                    const today = new Date().toDateString();
+                    const logDate = new Date(l.date).toDateString();
+                    return today === logDate;
+                }).length,
+                adminUsers: users.filter(u => u.role === 'admin').length
+            };
+            
+            statsContainer.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                    <div style="background: rgba(var(--primary-rgb), 0.1); padding: 15px; border-radius: 10px; border: 1px solid var(--primary-color);">
+                        <div style="color: var(--text-secondary); font-size: 14px;">${getText('المستخدمين')}</div>
+                        <div style="font-size: 28px; font-weight: bold; color: var(--primary-color);">${stats.totalUsers}</div>
+                        <div style="color: #64748b; font-size: 12px; margin-top: 5px;">${stats.activeUsers} ${getText('نشطون')}</div>
+                    </div>
+                    <div style="background: rgba(34, 197, 94, 0.1); padding: 15px; border-radius: 10px; border: 1px solid #22c55e;">
+                        <div style="color: var(--text-secondary); font-size: 14px;">${getText('السجلات اليومية')}</div>
+                        <div style="font-size: 28px; font-weight: bold; color: #22c55e;">${stats.todayLogs}</div>
+                        <div style="color: #64748b; font-size: 12px; margin-top: 5px;">${getText('آخر تحديث')}: ${new Date().toLocaleTimeString('ar-SA')}</div>
+                    </div>
+                    <div style="background: rgba(245, 158, 11, 0.1); padding: 15px; border-radius: 10px; border: 1px solid #f59e0b;">
+                        <div style="color: var(--text-secondary); font-size: 14px;">${getText('المدراء')}</div>
+                        <div style="font-size: 28px; font-weight: bold; color: #f59e0b;">${stats.adminUsers}</div>
+                        <div style="color: #64748b; font-size: 12px; margin-top: 5px;">${getText('المشرفين')}: ${users.filter(u => u.role === 'moderator').length}</div>
+                    </div>
+                    <div style="background: rgba(168, 85, 247, 0.1); padding: 15px; border-radius: 10px; border: 1px solid #a855f7;">
+                        <div style="color: var(--text-secondary); font-size: 14px;">${getText('وقت التشغيل')}</div>
+                        <div style="font-size: 28px; font-weight: bold; color: #a855f7;">99.8%</div>
+                        <div style="color: #64748b; font-size: 12px; margin-top: 5px;">${getText('منذ')} ${Math.floor(Math.random() * 30 + 1)} ${getText('يوم')}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========== الرسوم البيانية ===========
+        function initializeCharts() {
+            // مخطط النشاط
+            const activityCtx = document.getElementById('activityChart').getContext('2d');
+            charts.activity = new Chart(activityCtx, {
+                type: 'line',
+                data: {
+                    labels: currentLanguage === 'ar' ? 
+                        ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'] :
+                        ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: getText('تسجيلات الدخول'),
+                        data: [65, 59, 80, 81, 56, 55, 40],
+                        borderColor: 'var(--primary-color)',
+                        backgroundColor: 'rgba(var(--primary-rgb), 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { 
+                                color: 'var(--text-color)'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { 
+                                color: 'var(--text-secondary)'
+                            },
+                            grid: { 
+                                color: 'rgba(var(--text-secondary), 0.1)'
+                            }
+                        },
+                        y: {
+                            ticks: { 
+                                color: 'var(--text-secondary)'
+                            },
+                            grid: { 
+                                color: 'rgba(var(--text-secondary), 0.1)'
+                            },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // مخطط الأداء
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            charts.performance = new Chart(performanceCtx, {
+                type: 'bar',
+                data: {
+                    labels: currentLanguage === 'ar' ? 
+                        ['المستخدمين', 'السجلات', 'التخزين', 'الأداء'] :
+                        ['Users', 'Logs', 'Storage', 'Performance'],
+                    datasets: [{
+                        label: getText('النسبة المئوية %'),
+                        data: [75, 60, 45, 85],
+                        backgroundColor: 'var(--primary-color)',
+                        borderColor: 'var(--primary-dark)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { 
+                                color: 'var(--text-secondary)'
+                            },
+                            grid: { 
+                                color: 'rgba(var(--text-secondary), 0.1)'
+                            }
+                        },
+                        y: {
+                            ticks: { 
+                                color: 'var(--text-secondary)'
+                            },
+                            grid: { 
+                                color: 'rgba(var(--text-secondary), 0.1)'
+                            },
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateCharts() {
+            if (!charts.activity || !charts.performance) return;
+            
+            // تحديث بيانات النشاط
+            const newActivityData = Array(7).fill(0).map(() => Math.floor(Math.random() * 100));
+            charts.activity.data.datasets[0].data = newActivityData;
+            charts.activity.update();
+            
+            // تحديث بيانات الأداء
+            const newPerformanceData = [
+                Math.floor(Math.random() * 100),
+                Math.floor(Math.random() * 100),
+                Math.floor(Math.random() * 100),
+                Math.floor(Math.random() * 100)
+            ];
+            charts.performance.data.datasets[0].data = newPerformanceData;
+            charts.performance.update();
+        }
+
+        // =========== إدارة المستخدمين ===========
+        function updateUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            users.forEach((user, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>
+                        <span class="badge ${user.role === 'admin' ? 'badge-danger' : user.role === 'moderator' ? 'badge-warning' : 'badge-success'}">
+                            ${user.role === 'admin' ? getText('مدير') : 
+                              user.role === 'moderator' ? getText('مشرف') : getText('مستخدم')}
+                        </span>
+                    </td>
+                    <td>
+                        <span style="color: ${user.status === 'active' ? '#22c55e' : '#ef4444'}">
+                            ${user.status === 'active' ? '✅ ' + getText('نشط') : '❌ ' + getText('غير نشط')}
+                        </span>
+                    </td>
+                    <td>${user.lastLogin || getText('لم يسجل دخول')}</td>
+                    <td>
+                        <button class="btn" style="padding: 5px 10px; font-size: 12px;" onclick="editUser(${user.id})">
+                            ✏️ ${getText('تعديل')}
+                        </button>
+                        ${user.id !== 1 ? `
+                            <button class="btn ${user.status === 'active' ? 'btn-danger' : 'btn-success'}" 
+                                    style="padding: 5px 10px; font-size: 12px;" 
+                                    onclick="toggleUserStatus(${user.id})">
+                                ${user.status === 'active' ? '❌ ' + getText('تعطيل') : '✅ ' + getText('تفعيل')}
+                            </button>
+                            <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" 
+                                    onclick="deleteUser(${user.id})">
+                                🗑️ ${getText('حذف')}
+                            </button>
+                        ` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function searchUsers() {
+            const searchTerm = document.getElementById('searchUser').value.toLowerCase();
+            const filteredUsers = users.filter(user => 
+                user.name.toLowerCase().includes(searchTerm) || 
+                user.email.toLowerCase().includes(searchTerm) ||
+                (user.role && user.role.toLowerCase().includes(searchTerm))
+            );
+            
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+            
+            filteredUsers.forEach((user, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>
+                        <span class="badge ${user.role === 'admin' ? 'badge-danger' : user.role === 'moderator' ? 'badge-warning' : 'badge-success'}">
+                            ${user.role === 'admin' ? getText('مدير') : 
+                              user.role === 'moderator' ? getText('مشرف') : getText('مستخدم')}
+                        </span>
+                    </td>
+                    <td>
+                        <span style="color: ${user.status === 'active' ? '#22c55e' : '#ef4444'}">
+                            ${user.status === 'active' ? '✅ ' + getText('نشط') : '❌ ' + getText('غير نشط')}
+                        </span>
+                    </td>
+                    <td>${user.lastLogin || getText('لم يسجل دخول')}</td>
+                    <td>
+                        <button class="btn" style="padding: 5px 10px; font-size: 12px;" onclick="editUser(${user.id})">
+                            ✏️ ${getText('تعديل')}
+                        </button>
+                        ${user.id !== 1 ? `
+                            <button class="btn ${user.status === 'active' ? 'btn-danger' : 'btn-success'}" 
+                                    style="padding: 5px 10px; font-size: 12px;" 
+                                    onclick="toggleUserStatus(${user.id})">
+                                ${user.status === 'active' ? '❌ ' + getText('تعطيل') : '✅ ' + getText('تفعيل')}
+                            </button>
+                            <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" 
+                                    onclick="deleteUser(${user.id})">
+                                🗑️ ${getText('حذف')}
+                            </button>
+                        ` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function refreshUsers() {
+            showAlert(getText('جاري تحديث قائمة المستخدمين...'), 'info');
+            updateUsersTable();
+        }
+
+        function showAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('addUserModal').style.display = 'none';
+            // تنظيف الحقول
+            document.getElementById('newUserName').value = '';
+            document.getElementById('newUserEmail').value = '';
+            document.getElementById('newUserPassword').value = '';
+            document.getElementById('newUserRole').value = 'user';
+        }
+
+        function addNewUser() {
+            const name = document.getElementById('newUserName').value.trim();
+            const email = document.getElementById('newUserEmail').value.trim();
+            const password = document.getElementById('newUserPassword').value.trim();
+            const role = document.getElementById('newUserRole').value;
+            
+            if (!name || !email || !password) {
+                showAlert(getText('الرجاء ملء جميع الحقول المطلوبة'), 'danger');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert(getText('كلمة المرور يجب أن تكون 6 أحرف على الأقل'), 'danger');
+                return;
+            }
+            
+            // التحقق من عدم تكرار الإيميل
+            if (users.some(u => u.email === email)) {
+                showAlert(getText('هذا البريد الإلكتروني مسجل بالفعل'), 'danger');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                role: role,
+                status: 'active',
+                lastLogin: null,
+                createdAt: new Date().toLocaleDateString('ar-SA')
+            };
+            
+            users.push(newUser);
+            saveUsers();
+            updateUsersTable();
+            closeModal();
+            
+            addLog('إضافة مستخدم', `تم إضافة مستخدم جديد: ${name} (${email})`, currentUser.email);
+            showAlert(getText('تم إضافة المستخدم بنجاح'), 'success');
+        }
+
+        function editUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            const newName = prompt(getText('اسم المستخدم الجديد:'), user.name);
+            const newRole = prompt(getText('الدور الجديد (admin/moderator/user):'), user.role);
+            
+            if (newName && newRole) {
+                user.name = newName;
+                user.role = newRole;
+                saveUsers();
+                updateUsersTable();
+                
+                addLog('تعديل مستخدم', `تم تعديل بيانات المستخدم: ${user.email}`, currentUser.email);
+                showAlert(getText('تم تعديل بيانات المستخدم'), 'success');
+            }
+        }
+
+        function toggleUserStatus(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            const newStatus = user.status === 'active' ? 'inactive' : 'active';
+            const action = newStatus === 'active' ? getText('تفعيل') : getText('تعطيل');
+            
+            if (confirm(`${getText('هل أنت متأكد من')} ${action} ${getText('المستخدم')} ${user.name}؟`)) {
+                user.status = newStatus;
+                saveUsers();
+                updateUsersTable();
+                
+                addLog('تغيير حالة مستخدم', `تم ${action} المستخدم: ${user.email}`, currentUser.email);
+                showAlert(`${getText('تم')} ${action} ${getText('المستخدم بنجاح')}`, 'success');
+            }
+        }
+
+        function deleteUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+            
+            if (user.id === 1) {
+                showAlert(getText('لا يمكن حذف مدير النظام الرئيسي'), 'danger');
+                return;
+            }
+            
+            if (confirm(`${getText('هل أنت متأكد من حذف المستخدم')} ${user.name}؟`)) {
+                users = users.filter(u => u.id !== userId);
+                saveUsers();
+                updateUsersTable();
+                
+                addLog('حذف مستخدم', `تم حذف المستخدم: ${user.email}`, currentUser.email);
+                showAlert(getText('تم حذف المستخدم بنجاح'), 'success');
+            }
+        }
+
+        function exportUsers() {
+            const dataStr = JSON.stringify(users, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `users_export_${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            addLog('تصدير بيانات المستخدمين', 'تم تصدير قائمة المستخدمين', currentUser.email);
+            showAlert(getText('تم تصدير البيانات بنجاح'), 'success');
+        }
+
+        // =========== السجلات ===========
+        function updateLogsTable() {
+            const tbody = document.getElementById('logsTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            logs.slice(0, 100).forEach(log => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${log.date}</td>
+                    <td>${log.user}</td>
+                    <td><span style="color: ${getActionColor(log.action)}">${log.action}</span></td>
+                    <td>${log.details}</td>
+                    <td>${log.ip}</td>
+                    <td>
+                        <button class="btn" style="padding: 5px 10px; font-size: 12px;" onclick="viewLogDetails(${log.id})">
+                            👁️ ${getText('عرض')}
+                        </button>
+                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteLog(${log.id})">
+                            🗑️ ${getText('حذف')}
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            saveLogs();
+        }
+
+        function filterLogs() {
+            const filter = document.getElementById('logFilter').value;
+            const tbody = document.getElementById('logsTableBody');
+            
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            
+            let filteredLogs = logs;
+            
+            if (filter !== 'all') {
+                filteredLogs = logs.filter(log => {
+                    if (filter === 'login') return log.action.includes('دخول') || log.action.includes('login');
+                    if (filter === 'security') return log.action.includes('أمن') || log.action.includes('security');
+                    if (filter === 'error') return log.action.includes('خطأ') || log.action.includes('error');
+                    return true;
+                });
+            }
+            
+            filteredLogs.slice(0, 100).forEach(log => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${log.date}</td>
+                    <td>${log.user}</td>
+                    <td><span style="color: ${getActionColor(log.action)}">${log.action}</span></td>
+                    <td>${log.details}</td>
+                    <td>${log.ip}</td>
+                    <td>
+                        <button class="btn" style="padding: 5px 10px; font-size: 12px;" onclick="viewLogDetails(${log.id})">
+                            👁️ ${getText('عرض')}
+                        </button>
+                        <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px;" onclick="deleteLog(${log.id})">
+                            🗑️ ${getText('حذف')}
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function clearLogs() {
+            if (confirm(getText('هل أنت متأكد من مسح جميع السجلات؟'))) {
+                logs = [];
+                updateLogsTable();
+                addLog('مسح السجلات', 'تم مسح جميع سجلات النظام', currentUser.email);
+                showAlert(getText('تم مسح السجلات بنجاح'), 'info');
+            }
+        }
+
+        function exportLogs() {
+            const dataStr = JSON.stringify(logs, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `logs_export_${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            addLog('تصدير السجلات', 'تم تصدير سجلات النظام', currentUser.email);
+            showAlert(getText('تم تصدير السجلات بنجاح'), 'success');
+        }
+
+        function viewLogDetails(logId) {
+            const log = logs.find(l => l.id === logId);
+            if (!log) return;
+            
+            alert(`
+${getText('تفاصيل السجل')}:
+--------------
+${getText('التاريخ')}: ${log.date}
+${getText('المستخدم')}: ${log.user}
+${getText('الإجراء')}: ${log.action}
+${getText('التفاصيل')}: ${log.details}
+IP: ${log.ip}
+            `);
+        }
+
+        function deleteLog(logId) {
+            if (confirm(getText('هل أنت متأكد من حذف هذا السجل؟'))) {
+                logs = logs.filter(l => l.id !== logId);
+                updateLogsTable();
+                addLog('حذف سجل', `تم حذف سجل رقم ${logId}`, currentUser.email);
+                showAlert(getText('تم حذف السجل بنجاح'), 'success');
+            }
+        }
+
+        function addLog(action, details, user = 'system') {
+            const newLog = {
+                id: Date.now(),
+                date: new Date().toLocaleString('ar-SA'),
+                user: user,
+                action: action,
+                details: details,
+                ip: getRandomIP()
+            };
+            
+            logs.unshift(newLog);
+            
+            // حفظ آخر 1000 سجل فقط
+            if (logs.length > 1000) {
+                logs = logs.slice(0, 1000);
+            }
+            
+            updateLogsTable();
+        }
+
+        function getRandomIP() {
+            const ips = ['192.168.1.', '10.0.0.', '172.16.0.'];
+            const base = ips[Math.floor(Math.random() * ips.length)];
+            return base + Math.floor(Math.random() * 255);
+        }
+
+        // =========== حفظ البيانات ===========
+        function saveUsers() {
+            localStorage.setItem('adminUsers', JSON.stringify(users));
+        }
+
+        function saveLogs() {
+            localStorage.setItem('adminLogs', JSON.stringify(logs));
+        }
+
+        // =========== الإعدادات ===========
+        function saveSystemSettings() {
+            const settings = {
+                systemName: document.getElementById('systemName').value,
+                timezone: document.getElementById('timezone').value,
+                dateFormat: document.getElementById('dateFormat').value,
+                itemsPerPage: document.getElementById('itemsPerPage').value,
+                autoLogout: document.getElementById('autoLogout').checked,
+                sessionTimeout: document.getElementById('sessionTimeout').value,
+                loginAttempts: document.getElementById('loginAttempts').value,
+                passwordExpiry: document.getElementById('passwordExpiry').value,
+                backupRetention: document.getElementById('backupRetention').value,
+                autoBackup: document.getElementById('autoBackup').checked,
+                backupTime: document.getElementById('backupTime').value,
+                darkMode: document.getElementById('darkMode').checked,
+                animations: document.getElementById('animations').checked,
+                fontSize: document.getElementById('fontSize').value
+            };
+            
+            localStorage.setItem('adminSettings', JSON.stringify(settings));
+            
+            // تطبيق التغييرات
+            document.title = settings.systemName + ' - ' + getText('النظام الإداري');
+            
+            showAlert(getText('تم حفظ إعدادات النظام'), 'success');
+            addLog('تحديث إعدادات', 'تم تحديث إعدادات النظام العامة', currentUser.email);
+        }
+
+        function saveSecuritySettings() {
+            const settings = {
+                autoLogout: document.getElementById('autoLogout').checked,
+                sessionTimeout: document.getElementById('sessionTimeout').value,
+                loginAttempts: document.getElementById('loginAttempts').value,
+                passwordExpiry: document.getElementById('passwordExpiry').value
+            };
+            
+            // تحديث الإعدادات الحالية
+            const currentSettings = JSON.parse(localStorage.getItem('adminSettings') || '{}');
+            const updatedSettings = { ...currentSettings, ...settings };
+            localStorage.setItem('adminSettings', JSON.stringify(updatedSettings));
+            
+            showAlert(getText('تم حفظ إعدادات الأمان'), 'success');
+            addLog('تحديث أمان', 'تم تحديث إعدادات أمان النظام', currentUser.email);
+        }
+
+        function saveBackupSettings() {
+            const settings = {
+                backupRetention: document.getElementById('backupRetention').value,
+                autoBackup: document.getElementById('autoBackup').checked,
+                backupTime: document.getElementById('backupTime').value
+            };
+            
+            // تحديث الإعدادات الحالية
+            const currentSettings = JSON.parse(localStorage.getItem('adminSettings') || '{}');
+            const updatedSettings = { ...currentSettings, ...settings };
+            localStorage.setItem('adminSettings', JSON.stringify(updatedSettings));
+            
+            showAlert(getText('تم حفظ إعدادات النسخ الاحتياطي'), 'success');
+            addLog('تحديث نسخ احتياطي', 'تم تحديث إعدادات النسخ الاحتياطي', currentUser.email);
+        }
+
+        function changePassword() {
+            const currentPass = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            
+            if (!currentPass || !newPass || !confirmPass) {
+                showAlert(getText('الرجاء ملء جميع الحقول'), 'danger');
+                return;
+            }
+            
+            // التحقق من كلمة المرور الحالية
+            const user = users.find(u => u.id === currentUser.id);
+            if (!user || user.password !== currentPass) {
+                showAlert(getText('كلمة المرور الحالية غير صحيحة'), 'danger');
+                return;
+            }
+            
+            if (newPass !== confirmPass) {
+                showAlert(getText('كلمتا المرور غير متطابقتين'), 'danger');
+                return;
+            }
+            
+            if (newPass.length < 6) {
+                showAlert(getText('كلمة المرور يجب أن تكون 6 أحرف على الأقل'), 'danger');
+                return;
+            }
+            
+            // تغيير كلمة المرور
+            user.password = newPass;
+            saveUsers();
+            
+            // تنظيف الحقول
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            
+            addLog('تغيير كلمة المرور', 'تم تغيير كلمة مرور المستخدم', currentUser.email);
+            showAlert(getText('تم تغيير كلمة المرور بنجاح'), 'success');
+        }
+
+        // =========== المظهر ===========
+        function changeTheme(theme) {
+            applyTheme(theme, isDarkMode);
+        }
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            applyTheme(currentTheme, isDarkMode);
+            
+            // تحديث أيقونة الزر
+            const themeIcon = document.getElementById('themeIcon');
+            themeIcon.textContent = isDarkMode ? '🌙' : '☀️';
+            
+            showAlert(getText(isDarkMode ? 'تم تفعيل الوضع الداكن' : 'تم تفعيل الوضع الفاتح'), 'success');
+        }
+
+        function saveThemeSettings() {
+            const settings = {
+                theme: currentTheme,
+                darkMode: isDarkMode,
+                animations: document.getElementById('animations').checked,
+                fontSize: document.getElementById('fontSize').value
+            };
+            
+            // تحديث الإعدادات الحالية
+            const currentSettings = JSON.parse(localStorage.getItem('adminSettings') || '{}');
+            const updatedSettings = { ...currentSettings, ...settings };
+            localStorage.setItem('adminSettings', JSON.stringify(updatedSettings));
+            
+            // تطبيق حجم الخط
+            const fontSize = document.getElementById('fontSize').value;
+            const sizeMap = { 'small': '14px', 'medium': '16px', 'large': '18px', 'x-large': '20px' };
+            document.body.style.fontSize = sizeMap[fontSize];
+            
+            showAlert(getText('تم حفظ إعدادات المظهر'), 'success');
+            addLog('تحديث مظهر', 'تم تحديث إعدادات المظهر', currentUser.email);
+        }
+
+        function resetTheme() {
+            if (confirm(getText('هل تريد إعادة تعيين إعدادات المظهر للقيم الافتراضية؟'))) {
+                applyTheme('blue', true);
+                document.getElementById('animations').checked = true;
+                document.getElementById('fontSize').value = 'medium';
+                document.body.style.fontSize = '16px';
+                
+                showAlert(getText('تم إعادة تعيين المظهر'), 'success');
+            }
+        }
+
+        function resetSettings() {
+            if (confirm(getText('هل تريد إعادة تعيين جميع إعدادات النظام؟'))) {
+                localStorage.removeItem('adminSettings');
+                loadSettings();
+                applySystemSettings({});
+                showAlert(getText('تم إعادة تعيين الإعدادات'), 'success');
+            }
+        }
+
+        function resetAll() {
+            if (confirm(getText('هل أنت متأكد من إعادة تعيين كل شيء؟ هذا سيحذف جميع البيانات والإعدادات.'))) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+
+        // =========== اللغة ===========
+        function showLanguageModal() {
+            document.getElementById('languageModal').style.display = 'flex';
+        }
+
+        function closeLanguageModal() {
+            document.getElementById('languageModal').style.display = 'none';
+        }
+
+        function changeLanguage(lang) {
+            const dictionary = languages[lang] || languages['ar'];
+            document.getElementById('languagePreview').textContent = dictionary.languagePreview;
+        }
+
+        function saveLanguage() {
+            const selectedLang = document.getElementById('languageSelect').value;
+            applyLanguage(selectedLang);
+            closeLanguageModal();
+            showAlert(getText('تم تغيير اللغة بنجاح'), 'success');
+        }
+
+        // =========== النسخ الاحتياطي ===========
+        function createBackup() {
+            const backupData = {
+                users: users,
+                logs: logs,
+                settings: JSON.parse(localStorage.getItem('adminSettings') || '{}'),
+                timestamp: new Date().toISOString(),
+                version: '3.0.0'
+            };
+            
+            const backups = JSON.parse(localStorage.getItem('adminBackups') || '[]');
+            backups.push(backupData);
+            
+            // حفظ آخر 10 نسخ فقط
+            if (backups.length > 10) {
+                backups.shift();
+            }
+            
+            localStorage.setItem('adminBackups', JSON.stringify(backups));
+            
+            // تحديث العرض
+            updateBackupList();
+            
+            document.getElementById('lastBackupDate').textContent = new Date().toLocaleString('ar-SA');
+            document.getElementById('backupSize').textContent = (JSON.stringify(backupData).length / 1024).toFixed(2) + ' KB';
+            
+            showAlert(getText('تم إنشاء نسخة احتياطية بنجاح'), 'success');
+            addLog('إنشاء نسخة احتياطية', 'تم إنشاء نسخة احتياطية للنظام', currentUser.email);
+        }
+
+        function restoreBackup() {
+            const backups = JSON.parse(localStorage.getItem('adminBackups') || '[]');
+            
+            if (backups.length === 0) {
+                showAlert(getText('لا توجد نسخ احتياطية'), 'warning');
+                return;
+            }
+            
+            const backupList = backups.map((backup, index) => 
+                `${index + 1}. ${new Date(backup.timestamp).toLocaleString('ar-SA')} - ${backup.users.length} مستخدم`
+            ).join('\n');
+            
+            const choice = prompt(`${getText('اختر النسخة للاستعادة (1-')}${backups.length}):\n\n${backupList}`);
+            
+            if (choice && parseInt(choice) >= 1 && parseInt(choice) <= backups.length) {
+                const backup = backups[parseInt(choice) - 1];
+                
+                if (confirm(getText('هل أنت متأكد من استعادة هذه النسخة؟'))) {
+                    // استعادة البيانات
+                    users = backup.users;
+                    logs = backup.logs;
+                    if (backup.settings) {
+                        localStorage.setItem('adminSettings', JSON.stringify(backup.settings));
+                        applySystemSettings(backup.settings);
+                    }
+                    
+                    // حفظ التغييرات
+                    saveUsers();
+                    saveLogs();
+                    
+                    // تحديث العرض
+                    updateUsersTable();
+                    updateLogsTable();
+                    loadData();
+                    
+                    showAlert(getText('تم استعادة النسخة الاحتياطية بنجاح'), 'success');
+                    addLog('استعادة نسخة احتياطية', 'تم استعادة النظام من نسخة احتياطية', currentUser.email);
+                }
+            }
+        }
+
+        function exportAllData() {
+            const allData = {
+                users: users,
+                logs: logs,
+                settings: JSON.parse(localStorage.getItem('adminSettings') || '{}'),
+                backups: JSON.parse(localStorage.getItem('adminBackups') || '[]'),
+                timestamp: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(allData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `admin_system_export_${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showAlert(getText('تم تصدير كل البيانات بنجاح'), 'success');
+            addLog('تصدير كامل', 'تم تصدير جميع بيانات النظام', currentUser.email);
+        }
+
+        function deleteOldBackups() {
+            const backups = JSON.parse(localStorage.getItem('adminBackups') || '[]');
+            
+            if (backups.length === 0) {
+                showAlert(getText('لا توجد نسخ احتياطية قديمة'), 'info');
+                return;
+            }
+            
+            if (confirm(getText('هل تريد حذف جميع النسخ الاحتياطية القديمة؟'))) {
+                localStorage.removeItem('adminBackups');
+                updateBackupList();
+                
+                document.getElementById('lastBackupDate').textContent = getText('لم يتم إنشاء نسخ');
+                document.getElementById('backupSize').textContent = '0 KB';
+                
+                showAlert(getText('تم حذف النسخ الاحتياطية القديمة'), 'success');
+                addLog('حذف نسخ احتياطية', 'تم حذف جميع النسخ الاحتياطية القديمة', currentUser.email);
+            }
+        }
+
+        function updateBackupList() {
+            const backupListDiv = document.getElementById('backupList');
+            const backups = JSON.parse(localStorage.getItem('adminBackups') || '[]');
+            
+            if (backups.length === 0) {
+                backupListDiv.innerHTML = `<p style="color: var(--text-secondary); text-align: center;">${getText('لا توجد نسخ احتياطية')}</p>`;
+                return;
+            }
+            
+            let html = '<div style="display: flex; flex-direction: column; gap: 10px;">';
+            backups.reverse().forEach((backup, index) => {
+                html += `
+                    <div style="background: rgba(15, 23, 42, 0.8); padding: 10px; border-radius: 5px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="color: var(--primary-color); font-weight: bold;">
+                                    ${new Date(backup.timestamp).toLocaleString('ar-SA')}
+                                </div>
+                                <div style="color: var(--text-secondary); font-size: 12px;">
+                                    ${backup.users.length} ${getText('مستخدم')} | ${backup.logs.length} ${getText('سجل')}
+                                </div>
+                            </div>
+                            <button class="btn" style="padding: 3px 8px; font-size: 12px;" onclick="restoreBackupByIndex(${backups.length - 1 - index})">
+                                🔄
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+            
+            backupListDiv.innerHTML = html;
+            
+            // تحديث معلومات النسخ
+            if (backups.length > 0) {
+                const lastBackup = backups[backups.length - 1];
+                document.getElementById('lastBackupDate').textContent = new Date(lastBackup.timestamp).toLocaleString('ar-SA');
+                document.getElementById('backupSize').textContent = (JSON.stringify(backups).length / 1024).toFixed(2) + ' KB';
+            }
+        }
+
+        function restoreBackupByIndex(index) {
+            const backups = JSON.parse(localStorage.getItem('adminBackups') || '[]');
+            const backup = backups[index];
+            
+            if (backup && confirm(getText('هل أنت متأكد من استعادة هذه النسخة؟'))) {
+                users = backup.users;
+                logs = backup.logs;
+                if (backup.settings) {
+                    localStorage.setItem('adminSettings', JSON.stringify(backup.settings));
+                    applySystemSettings(backup.settings);
+                }
+                
+                saveUsers();
+                saveLogs();
+                updateUsersTable();
+                updateLogsTable();
+                loadData();
+                
+                showAlert(getText('تم استعادة النسخة الاحتياطية بنجاح'), 'success');
+            }
+        }
+
+        // =========== وظائف مساعدة ===========
+        function getText(key) {
+            return languages[currentLanguage]?.[key] || languages['ar'][key] || key;
+        }
+
+        function getActionColor(action) {
+            if (action.includes('نجاح') || action.includes('ناجح') || action.includes('تم')) return '#22c55e';
+            if (action.includes('خطأ') || action.includes('فاشلة') || action.includes('فشل')) return '#ef4444';
+            if (action.includes('تحذير') || action.includes('تنبيه')) return '#f59e0b';
+            return 'var(--primary-color)';
+        }
+
+        function showAlert(message, type) {
+            // إنشاء عنصر التنبيه
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `
+                ${type === 'success' ? '✅' : type === 'danger' ? '❌' : type === 'warning' ? '⚠️' : 'ℹ️'}
+                ${message}
+                <button onclick="this.parentElement.remove()" style="background: none; border: none; color: inherit; cursor: pointer; margin-right: auto;">×</button>
+            `;
+            
+            // إضافة التنبيه في أعلى الصفحة
+            const mainSystem = document.getElementById('mainSystem');
+            if (mainSystem && mainSystem.style.display !== 'none') {
+                mainSystem.insertBefore(alertDiv, mainSystem.firstChild);
+            } else {
+                document.body.insertBefore(alertDiv, document.body.firstChild);
+            }
+            
+            // إزالة التنبيه بعد 5 ثواني
+            setTimeout(() => {
+                if (alertDiv.parentElement) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+
+        function updateAlerts() {
+            const alertsContainer = document.getElementById('alertsContainer');
+            if (!alertsContainer) return;
+            
+            alertsContainer.innerHTML = '';
+            
+            // تنبيهات النظام
+            const systemAlerts = [
+                { type: 'success', message: getText('النظام يعمل بشكل طبيعي'), time: getText('الآن') },
+                users.length === 1 ? { type: 'info', message: getText('يمكنك إضافة مستخدمين جدد'), time: getText('قبل دقيقة') } : null,
+                logs.length > 500 ? { type: 'warning', message: getText('السجلات تتجاوز 500 سجل، قم بتنظيفها'), time: getText('قبل 10 دقائق') } : null
+            ].filter(alert => alert !== null);
+            
+            systemAlerts.forEach(alert => {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = `alert alert-${alert.type}`;
+                alertDiv.style.marginBottom = '10px';
+                alertDiv.innerHTML = `
+                    ${alert.type === 'success' ? '✅' : alert.type === 'danger' ? '❌' : alert.type === 'warning' ? '⚠️' : 'ℹ️'}
+                    ${alert.message}
+                    <span style="margin-right: auto; font-size: 12px; color: inherit; opacity: 0.8;">${alert.time}</span>
+                `;
+                alertsContainer.appendChild(alertDiv);
+            });
+        }
+
+        // =========== اختصارات لوحة المفاتيح ===========
+        document.addEventListener('keydown', function(event) {
+            if (event.ctrlKey || event.metaKey) {
+                switch(event.key.toLowerCase()) {
+                    case 'd': // Ctrl+D للوحة التحكم
+                        event.preventDefault();
+                        showTab('dashboard');
+                        break;
+                    case 'u': // Ctrl+U للمستخدمين
+                        event.preventDefault();
+                        showTab('users');
+                        break;
+                    case 'l': // Ctrl+L للسجلات
+                        event.preventDefault();
+                        showTab('logs');
+                        break;
+                    case 's': // Ctrl+S للإعدادات
+                        event.preventDefault();
+                        showTab('settings');
+                        break;
+                    case 't': // Ctrl+T للمظهر
+                        event.preventDefault();
+                        showTab('themes');
+                        break;
+                    case 'b': // Ctrl+B للنسخ الاحتياطي
+                        event.preventDefault();
+                        showTab('backup');
+                        break;
+                }
+            }
+            
+            if (event.key === 'Escape') {
+                closeModal();
+                closeLanguageModal();
+            }
+            
+            // Alt+L لتغيير اللغة
+            if (event.altKey && event.key.toLowerCase() === 'l') {
+                event.preventDefault();
+                showLanguageModal();
+            }
+            
+            // Alt+T لتغيير الثيم
+            if (event.altKey && event.key.toLowerCase() === 't') {
+                event.preventDefault();
+                toggleTheme();
+            }
+        });
+
+        // =========== رسالة ترحيب ===========
+        setTimeout(() => {
+            if (currentUser) {
+                showAlert(`${getText('مرحباً')} ${currentUser.name}! 👋 ${getText('تم تحميل النظام بنجاح')}.`, 'success');
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
